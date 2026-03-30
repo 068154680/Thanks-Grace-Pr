@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBS Market - Votre Boutique Africaine en Ligne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="page-layout">
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="src.img/Logo KBS-Market/LogoKBSMarket.jpg" alt="KBS Market Logo" />
+        </div>
+        <div class="sidebar-actions">
+            <button onclick="openTab('home')" class="action-btn" title="Accueil">🏠</button>
+            <button onclick="openTab('offers')" class="action-btn" title="Offres du jour">🔥</button>
+            <button onclick="openTab('rewards')" class="action-btn" title="Récompenses">⭐</button>
+            <button onclick="openTab('contact')" class="action-btn" title="Contacter la direction">📞</button>
+        </div>
+        <button class="toggle-nav" onclick="toggleSidebarNav()" title="Afficher/Masquer les catégories">Catégories</button>
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a data-category="basket" onclick="showCategory('basket')">Paires de Basket</a>
+            <a data-category="nike" onclick="showCategory('nike')">Chaussures JM.Weston</a>
+            <a data-category="tshirt" onclick="showCategory('tshirt')">T-shirt</a>
+            <a data-category="parcelle" onclick="showCategory('parcelle')">Ensembles / Bombers / Pull / Jackets</a>
+            <a data-category="vestes" onclick="showCategory('vestes')">Vestes</a>
+            <a data-category="chaussures" onclick="showCategory('chaussures')">Chaussures</a>
+            <a data-category="pagnes" onclick="showCategory('pagnes')">Pagnes</a>
+            <a data-category="sandales" onclick="showCategory('sandales')">Sandales</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="top-bar">
+            <button class="menu-toggle" onclick="toggleMenu()" title="Menu">☰</button>
+            <h2>KBS Market </h2>
+            <div class="search-container">
+                <input type="search" id="search" placeholder="Rechercher des produits..." oninput="filterProducts()" aria-label="Recherche de produits" />
+                <button id="search-btn" class="theme-toggle" onclick="activateSearch()" title="Lancer la recherche">🔎</button>
+            </div>
+            <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" title="Changer de thème">🌙</button>
+            <button id="account-btn" class="theme-toggle" onclick="openTab('account')" title="Inscription / Connexion">🔐</button>
+            <button id="lang-toggle" class="theme-toggle" onclick="toggleLanguage()" title="Changer la langue">EN</button>
+            <div class="cart-badge" id="mini-cart">Panier : 0 articles</div>
+        </div>
+
+        <section class="hero" aria-label="Présentation">
+            <h1>Bienvenue sur KBS Market 🛒</h1>
+            <p>Bonjour et bienvenue chez KBS Market, boutique en ligne fiable avec livraison rapide partout au Congo. Nous vous accompagnons avec courtoisie dès votre première visite.</p>
+            <div class="hero-cta">Profitez de nos offres exclusives, commandes sécurisées et service client premium 24/7.</div>
+        </section>
+
+        <section class="highlight-cards">
+            <div class="highlight">
+                <h3>Livraison express 24-48h</h3>
+                <p>Suivi en temps réel, statut à chaque étape.</p>
+            </div>
+            <div class="highlight">
+                <h3>Meilleure qualité garantie</h3>
+                <p>Retour gratuit pendant 48 heures.</p>
+            </div>
+            <div class="highlight">
+                <h3>Club Premium</h3>
+                <p>Points et remises exclusives dès 1ère commande.</p>
+            </div>
+        </section>
+
+        <div class="tab-nav" role="tablist" aria-label="Navigation du site">
+            <button class="tab-btn active" onclick="openTab('home')" role="tab" aria-selected="true">Accueil</button>
+            <button class="tab-btn" onclick="openTab('products')" role="tab">Produits</button>
+            <button class="tab-btn" onclick="openTab('offers')" role="tab">Offres du jour</button>
+            <button class="tab-btn" onclick="openTab('orders')" role="tab">Mes commandes</button>
+            <button class="tab-btn" onclick="openTab('account')" role="tab">Mon compte</button>
+            <button class="tab-btn" onclick="openTab('rewards')" role="tab">Récompenses</button>
+            <button class="tab-btn" onclick="openTab('top-sales')" role="tab">Top ventes</button>
+            <button class="tab-btn" onclick="openTab('news')" role="tab">Nouveautés</button>
+            <button class="tab-btn" onclick="openTab('subscription')" role="tab">Abonnement</button>
+            <button class="tab-btn" onclick="openTab('feedback')" role="tab">Commentaires</button>
+            <button class="tab-btn" onclick="openTab('contact')" role="tab">Appeler la direction</button>
+        </div>
+
+        <section id="home" class="tab-content active">
+            <h2>Bienvenue à nos clients fidèles</h2>
+            <p>Découvrez un service rapide, fiable et sécurisé. Nous livrons dans tout le pays en moins de 48h.</p>
+            <ul>
+                <li>Support client réactif</li>
+                <li>Retour gratuit sous 48 heures</li>
+                <li>Offres exclusives pour abonnés</li>
+            </ul>
+        </section>
+
+        <section id="products" class="tab-content">
+            <h2>Nos produits</h2>
+            <p>Choisissez parmi des catégories de haute qualité, du vestimentaire aux articles maison.</p>
+            <div id="products-content" class="products"></div>
+            <!-- Rendu dynamique via app.js, conteneur unique -->
+             <img src="src.img/Pairebasket/1.jpg" alt="kbspairebasket" class="product-image">
+        </section>
+
+<section id="offers" class="tab-content">
+    <h2>Offres du jour</h2>
+    <ul>
+        <li>Promotion -20% sur les Vestes Catégorie 0 (250 000 FCFA -> 200 000 FCFA) - validité 24h</li>
+        <li>Chaussure J.MWeston à 85 000 FCFA (quantité limitée)</li>
+        <li>Super Wax Premium à 80 000 FCFA pour 2 pièces</li>
+    </ul>
+</section>
+
+<section id="account" class="tab-content">
+            <h2>Mon compte</h2>
+            <div id="account-content">
+                <div id="login-form" class="auth-form">
+                    <h3>Connexion</h3>
+                    <input type="email" id="login-email" placeholder="Votre email" required>
+                    <input type="password" id="login-password" placeholder="Mot de passe" required>
+                    <button onclick="loginUser()">Se connecter</button>
+                    <p>Pas encore inscrit ? <a href="#" onclick="showRegisterForm()">Créer un compte</a></p>
+                </div>
+
+                <div id="register-form" class="auth-form">
+                    <h3>Inscription</h3>
+                    <input type="text" id="register-name" placeholder="Votre nom complet" required>
+                    <input type="email" id="register-email" placeholder="Votre email" required>
+                    <input type="tel" id="register-phone" placeholder="Votre numéro de téléphone" required>
+                    <input type="password" id="register-password" placeholder="Mot de passe" required>
+                    <input type="password" id="register-confirm-password" placeholder="Confirmer le mot de passe" required>
+                    <button onclick="registerUser()">S'inscrire</button>
+                    <p>Déjà inscrit ? <a href="#" onclick="showLoginForm()">Se connecter</a></p>
+                </div>
+
+                <div id="user-profile" class="user-profile">
+                    <h3>Profil utilisateur</h3>
+                    <div id="user-info"></div>
+                    <button onclick="logoutUser()">Se déconnecter</button>
+                </div>
+            </div>
+
+            <div id="order-history" class="order-history">
+                <h3>Historique de mes commandes</h3>
+                <div id="order-history-content"></div>
+            </div>
+        </section>
+
+        <section id="orders" class="tab-content">
+            <h2>Mes commandes</h2>
+            <p>Entrez le jour où vous souhaitez recevoir votre commande (ex : JJ/MM/AAAA) :</p>
+            <input type="text" id="trackId" placeholder="date de livraison prévue">
+            <button onclick="trackOrder()">Envoyer</button>
+            <div id="orderStatus"></div>
+
+            <div class="checkout-form">
+                <h2>Informations de commande</h2>
+                <input type="text" id="name" placeholder="Votre nom">
+                <input type="email" id="email" placeholder="Votre email">
+                <input type="tel" id="phone" placeholder="Votre numéro">
+                <input type="text" id="address" placeholder="Votre adresse">
+
+                <label for="delivery-city">Lieu de livraison :</label>
+                <select id="delivery-city">
+                    <option value="Brazzaville">Brazzaville</option>
+                    <option value="Pointe-Noire">Pointe-Noire</option>
+                </select>
+
+                <fieldset class="payment-methods">
+                    <legend>Mode de paiement :</legend>
+                    <label><input type="radio" name="paymentMethod" value="MTN" checked onchange="togglePayButtons()"><span class="option-icon">📞</span><span class="option-text">MTN Money (064245946) - *105#</span></label>
+                    <label><input type="radio" name="paymentMethod" value="Airtel" onchange="togglePayButtons()"><span class="option-icon">📱</span><span class="option-text">Airtel Money (053521666) - *128#</span></label>
+                    <label><input type="radio" name="paymentMethod" value="OnDelivery" onchange="togglePayButtons()"><span class="option-icon">🚚</span><span class="option-text">Paiement à la livraison</span></label>
+                </fieldset>
+
+                <fieldset class="notification-methods">
+                    <legend>Confirmation automatique :</legend>
+                    <label><input type="radio" name="notificationMethod" value="email" checked><span class="option-icon">📧</span><span class="option-text">Email</span></label>
+                    <label><input type="radio" name="notificationMethod" value="sms"><span class="option-icon">📱</span><span class="option-text">SMS</span></label>
+                    <label><input type="radio" name="notificationMethod" value="whatsapp"><span class="option-icon">💬</span><span class="option-text">WhatsApp</span></label>
+                </fieldset>
+
+                <div class="direct-pay-buttons" id="quickPayButtons">
+                    <p>Payer maintenant :</p>
+                    <a href="tel:*105#" class="pay-btn pay-mtn">MTN *105#</a>
+                    <a href="tel:*128#" class="pay-btn pay-airtel">Airtel *128#</a>
+                </div>
+
+                <button onclick="sendOrder()">Commander via WhatsApp</button>
+            </div>
+        </section>
+
+<section id="rewards" class="tab-content">
+    <h2>Récompenses fidélité</h2>
+    <p>Accumulez des points et échangez-les contre des remises.</p>
+    <ul>
+        <li>1 point = 100 FCFA dépensés</li>
+        <li>1000 points = 5000 FCFA de réduction</li>
+        <li>Abonnés KBS Premium: x2 points</li>
+    </ul>
+</section>
+
+<section id="top-sales" class="tab-content">
+    <h2>Top ventes</h2>
+    <p>Les produits les plus populaires cette semaine:</p>
+    <ol>
+        <li>T-shirt à 9 500 FCFA</li>
+        <li>Paire de basket à 20 000 FCFA</li>
+        <li>Paire de chaussure J.MWeston à 90 000 FCFA</li>
+        <li>Super wax Premium à 95 000 FCFA</li>
+    </ol>
+</section>
+
+<section id="news" class="tab-content">
+    <h2>Nouveautés</h2>
+    <p>Nouveautés arrivées aujourd'hui dans la boutique :</p>
+    <ul>
+        <li>Sandales à 16 000 FCFA, livraison incluse</li>
+        <li>Nouvelles vestes Catégorie 1 à 90 000 FCFA</li>
+        <li>Chaussures J.MWeston à 85 000 FCFA</li>
+    </ul>
+</section>
+
+<section id="subscription" class="tab-content">
+    <h2>Devenir client fidèle</h2>
+    <p>Inscrivez-vous à l’abonnement KBS Premium pour recevoir -10% sur chaque commande, accès prioritaire aux nouveautés, et offres livraison gratuite.</p>
+    <button onclick="window.open('https://www.facebook.com/profile.php?id=61572493811559', '_blank')">Je veux m'abonner</button>
+</section>
+
+<section id="feedback" class="tab-content">
+    <h2>Commentaires et appréciations</h2>
+    <p>Vos retours comptent. Laissez nous votre avis pour améliorer votre expérience.</p>
+    <textarea id="feedback-text" rows="4" placeholder="Votre avis..."></textarea>
+    <button onclick="submitFeedback()">Envoyer</button>
+    <div id="feedback-msg"></div>
+</section>
+
+<section id="contact" class="tab-content">
+    <h2>Appeler la direction</h2>
+    <p>Pour assistance prioritaire et discussions stratégiques, contactez notre direction</p>
+    <p>Téléphone: +242 053521683/ +242 053521666</p>
+    <p>Email: kbs.market25@gmail.com</p>
+</section>
+
+<section class="cart">
+    <h2>Votre Panier</h2>
+    <ul id="cart-list"></ul>
+    <h3 id="total">Total: 0 FCFA</h3>
+    <button onclick="checkout()">Procéder à la commande</button>
+</section>
+
+<section class="reviews">
+    <h2>Avis clients</h2>
+    <p>⭐⭐⭐⭐⭐ Très bon service !</p>
+    <p>⭐⭐⭐⭐ Livraison rapide</p>
+    <p>⭐⭐⭐⭐⭐ Produits de qualité</p>
+</section>
+
+<footer>
+    <p>KBS Market © 2026</p>
+    <p>WhatsApp: +242 040440615</p>
+    <p>Mobile Money: 064245946</p>
+</footer>
+
+<script src="app.js"></script>
+
+<!-- Chatbot Assistant IA -->
+<button id="chatbot-toggle" class="chatbot-toggle" onclick="toggleChatbot()" title="Assistance">💬</button>
+
+<div id="chatbot-widget" class="chatbot-widget">
+    <div class="chatbot-header">
+        KBS Assistant 🤖
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div class="chatbot-input-area">
+        <input type="text" id="chatbot-input" placeholder="Votre question..." onkeypress="handleChatInput(event)">
+        <button onclick="sendChatMessage()" title="Envoyer">➤</button>
+    </div>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(registration => {
+        console.log('Service Worker enregistré avec succès:', registration.scope);
+      })
+      .catch(error => {
+        console.error('Erreur d\u00e9ploiement du Service Worker:', error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
